@@ -60,7 +60,7 @@ run the project's own checks, and report honest, inspectable evidence grounded i
 ## Legacy ledger compatibility
 
 If invoked on a repository that maintains a legacy `ledger/rows.yaml` ratchet
-(for example via `recipes/seed-reconcile.yaml`), read `docs/LEDGER-FORMAT.md`
+(for example via `recipes/seed-reconcile.yaml`), read `@converge:docs/LEDGER-FORMAT.md`
 on demand before writing rows and preserve full compatibility with that schema:
 
 - Use the ledger's fixed verdict vocabulary (`CONFORMS`, `GAP`, `VIOLATION`,

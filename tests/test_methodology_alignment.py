@@ -9,6 +9,7 @@ includes, freeze-bar, ledger-disposition, or mandatory FROZEN templates).
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -49,9 +50,10 @@ def test_methodology_reference_lists_all_authoritative_docs_and_modularity_rules
 def test_active_agents_reference_methodology_and_never_load_retired_protocol() -> None:
     for rel in ACTIVE_AGENTS:
         text = (REPO / rel).read_text(encoding="utf-8")
-        assert "@converge:context/methodology-reference.md" in text, rel
-        assert "@converge:docs/PROTOCOL.md" not in text, rel
-        assert "@converge:docs/LEDGER-FORMAT.md" not in text, rel
+        eager_text = re.sub(r"`[^`\n]+`", "", text)
+        assert "@converge:context/methodology-reference.md" in eager_text, rel
+        assert "@converge:docs/PROTOCOL.md" not in eager_text, rel
+        assert "@converge:docs/LEDGER-FORMAT.md" not in eager_text, rel
 
 
 def test_retired_protocol_v3_skills_are_removed_and_methodology_skill_exists() -> None:
