@@ -1,21 +1,23 @@
 # Converge
 
-Converge helps turn a project's agreed vision/contracts into completed work.
-For managing that operation, activate `/mode converge-manager`: it supplies the
-manager procedures, collaboration protocol and five procedure skills. Merely
-including this bundle does not make unrelated work a Converge operation.
+This bundle is a thin compatibility wrapper around the authoritative Converge
+methodology at `https://github.com/microsoft/amplifier-converge` and Amplifier's
+built-in capabilities. New setups do not need this bundle; read the methodology
+repo directly (`docs/VISION.md`, the six `contracts/*.md`, `docs/writing-guide.md`,
+and `guides/{people,agent,reviewer}-guide.md`).
 
-For a contract ruling use `converge:protocol-authority`; for drift checks use
-`converge:reconciler`; for direction conflicts use `converge:negotiator`; for a
-proposed amendment use `converge:proposal-drafter`. Read the task-relevant rules,
-not the whole operating manual before every ordinary action.
+Merely including this bundle does not make unrelated work a Converge operation.
+Judge agreements by meaning, checkability, and right altitude (substitution test
+and 4-way sort in `docs/writing-guide.md`) — do not impose legacy Protocol v3
+stamps (`DRAFT`/`FROZEN`/`Freeze Bar`), `IDIOM`/`NOT-ASSERTABLE` jargon, rigid
+templates, or inline `file:line`/SHA dumps in contracts.
 
-Locked contracts change through a ratified sibling proposal. After ratification
-and publication authorization, verify the approved payload and publish it
-through the existing guard; a second ratification is not required. A guard
-refusal is not permission to bypass it. Higher-priority instructions control.
+Compatibility entry points:
+- `converge:protocol-authority` — review against `microsoft/amplifier-converge`
+- `converge:negotiator` — frame options, trade-offs, and owner decisions
+- `converge:proposal-drafter` — draft reviewable direction or contract changes
+- `converge:reconciler` — verify repo reality against agreed promises
+- `/mode converge-manager` — opt-in manager mode and methodology skills
 
-Detailed operation guidance is in [the manager overview](manager/overview.md).
-The explicitly selected collaborative behavior also supplies its own protocol.
-Tools, agents and the locked-contract guard remain available while the manager
-mode is off; general sessions carry only this orientation.
+The legacy `hooks-candidate-guard` hook activates only on files stamped `(FROZEN`
+or `RATIFIED`; respect any guard refusal and never bypass it.

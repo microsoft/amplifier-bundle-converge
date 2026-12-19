@@ -1,126 +1,82 @@
 ---
 bundle:
   name: converge
-  version: 0.1.0
+  version: 0.2.0
   description: >
-    Vision-first, contract-driven development. The intent steward and the
-    manager session negotiate at the contract level; work is derived from the
-    gap between repo reality and the contracts, never invented; a standing
-    conformance ledger (the "ratchet") prevents silent backsliding. Ships four
-    agents (protocol-authority, reconciler, negotiator, proposal-drafter),
-    five procedure skills, the hooks-candidate-guard hook (structural
-    enforcement of PROTOCOL.md §5), the thin awareness context, and one
-    recipe — seed-reconcile, the ratchet loop. Assembles on the lean anchors
-    base; the full foundation package appears nowhere.
+    Thin compatibility wrapper around the authoritative Converge methodology
+    (https://github.com/microsoft/amplifier-converge) and Amplifier's built-in
+    capabilities. Provides retained compatibility entry points (the four agents,
+    converge-manager mode, methodology-aligned skills, recipes/seed-reconcile.yaml,
+    and optional legacy guard) aligned with microsoft/amplifier-converge
+    (docs/VISION.md, the six methodology contracts, docs/writing-guide.md, and
+    guides/). Assembles on the lean anchors base.
 
 includes:
-  # The LEAN BASE (composition.v1 Core 1). `anchors` carries the session block,
-  # the everyday tool roster, delegate/skills/recipes, and six thin agents
-  # (explorer, builder, git-ops, architect, debugger, researcher). Converge's
-  # recipe steps use only these. The heavy full-foundation package is NOT
-  # included: sessions stay fast and cheap.
   - bundle: git+https://github.com/microsoft/amplifier-foundation@main#subdirectory=bundles/anchors/bundle.md
-  # Work-tracker BEHAVIOR — supplies converge:reconciler's work_list/work_add/
-  # work_file tools (the lean base does NOT provide these). behaviors/converge.yaml
-  # ALSO includes this same behavior (behavior-includes-behavior, the standard
-  # pattern) so tracker filing works on the --app path too; declaring it here as
-  # well keeps the root path self-contained and lets composition dedupe the two
-  # references (identical URI) to one instance.
   - bundle: git+https://github.com/microsoft/amplifier-work-tracker@main#subdirectory=behaviors/work-tracker.yaml
-  # Converge's own capability payload — agents, skills, hook, awareness context —
-  # lives in the behavior, which is ALSO the standalone --app install target.
-  # bundle.md includes it so the full-workspace (root) path and the --app path
-  # compose the identical capability (DRY; mirrors work-tracker's own bundle.md,
-  # which includes work-tracker:behaviors/work-tracker). The `converge:` namespace
-  # resolves to this repo's checkout root (bundle.md is the root, name: converge).
   - bundle: converge:behaviors/converge
 
-# NO top-level `spawn:` block — deliberately (composition.v1 Core 6, measured
-# 2026-09-02). A composed bundle's `spawn.exclude_tools` applies to EVERY spawned
-# sub-agent in EVERY session it composes into — including via `--app` (live probe:
-# an unrelated session's own helper lost bash/delegate/load_skill; the removal
-# control restored a byte-identical baseline). That blast radius is unacceptable
-# for a composable surface. The agents' "no delegate / no skills / no shell" rules
-# are BEHAVIORAL (their body instructions + explicit tools: blocks); the
-# candidate-guard hook remains the structural enforcement that matters. Do NOT
-# reintroduce a session-wide spawn policy here — per-role spawn tool policy is an
-# upstream feature request.
-#
-# Absence HERE is not the same as absence on a user's machine. Measured
-# 2026-09-04 (converge-w3v): this file was clean, the kit's rules 6a and 6b both
-# PASSed, and a published fork of this same bundle — app-installed on the same
-# host — was stripping tool-bash, tool-delegate and tool-skills from every
-# spawned helper in every session on it, unrelated work included. Rule 6c of
-# conformance/composition/ is the standing check for that case: it composes the
-# neighbour's session the way the HOST does, and names the installed entry that
-# carries the policy.
+# NO top-level `spawn:` block — deliberately. A composed bundle's
+# `spawn.exclude_tools` would strip tools from every spawned sub-agent in every
+# session it composes into, including unrelated work. Do NOT add one here.
 ---
 
-# Converge
+# Converge (Compatibility Bundle)
 
-Vision-first, contract-driven development for Amplifier.
+> **Authoritative methodology:**
+> **[`microsoft/amplifier-converge`](https://github.com/microsoft/amplifier-converge)**
+> is the single source of truth for the Converge methodology. New Amplifier setups
+> do not need this bundle — use `microsoft/amplifier-converge` together with
+> Amplifier's built-in capabilities directly.
 
-Direction changes land in the contract FIRST. Work is derived, never invented:
-the gap between repo reality and the ratified contracts becomes tracker items;
-autonomous worker sessions close them; a standing conformance audit — the
-**ratchet** (the ledger + reconcile enforcement layer) — keeps the gap ledger
-honest between waves and refuses silent drift in either direction.
+This bundle remains available as a **thin compatibility wrapper** for existing
+installations and pinned integrations. Divergent Protocol v3 ceremony
+(`DRAFT`/`FROZEN` heading stamps, Freeze Bar, `IDIOM`/`NOT-ASSERTABLE` matrices,
+mandatory `<contract>.vN-candidate.md` files for general projects, and inline
+`file:line`/SHA evidence dumps in contracts) has been removed from the active
+agents, skills, awareness context, and mode.
 
-> The capability payload (agents, skills, hook, awareness context) lives in
-> `behaviors/converge.yaml`, which this bundle includes and which is also THE
-> standalone install target (`--app`). The awareness context loads via that
-> behavior's `context.include` — it is deliberately not re-`@`-mentioned here to
-> avoid double-loading. See **Install** in `README.md` for the two paths.
+## Authoritative references (`microsoft/amplifier-converge`)
 
-## What this bundle provides
+- Vision: [`docs/VISION.md`](https://github.com/microsoft/amplifier-converge/blob/main/docs/VISION.md)
+- Contracts:
+  - [`contracts/shared-direction-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/shared-direction-contract.md)
+  - [`contracts/system-design-and-decomposition-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/system-design-and-decomposition-contract.md)
+  - [`contracts/ownership-and-collaboration-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/ownership-and-collaboration-contract.md)
+  - [`contracts/execution-and-recovery-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/execution-and-recovery-contract.md)
+  - [`contracts/verification-and-delivery-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/verification-and-delivery-contract.md)
+  - [`contracts/feedback-and-learning-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/feedback-and-learning-contract.md)
+- Writing & modularity guidance: [`docs/writing-guide.md`](https://github.com/microsoft/amplifier-converge/blob/main/docs/writing-guide.md) (including the substitution test and 4-way sort)
+- Practical guides:
+  - [`guides/people-guide.md`](https://github.com/microsoft/amplifier-converge/blob/main/guides/people-guide.md)
+  - [`guides/agent-guide.md`](https://github.com/microsoft/amplifier-converge/blob/main/guides/agent-guide.md)
+  - [`guides/reviewer-guide.md`](https://github.com/microsoft/amplifier-converge/blob/main/guides/reviewer-guide.md)
 
-- **`converge:protocol-authority`** — THE carrier of the ratified rules.
-  Delegate any *interpretive* question ("does this conform? / am I allowed?"):
-  the layers and which governs which, the loop, the four conditions for locking
-  a document, how a locked document changes by proposal, and the four calls that
-  reach the intent steward. It holds the full `docs/PROTOCOL.md` so the root
-  session doesn't have to.
-- **`converge:reconciler`** — the **ratchet**. SEED and standing RECONCILE:
-  derives clause-granular ledger rows from a repo's locked contracts, runs the
-  repo's own conformance kit, detects bidirectional drift, and files
-  GAP/VIOLATION rows with tracker refs. The one mutating agent; never
-  synchronously interrupts the intent steward. Carries `docs/LEDGER-FORMAT.md`.
-- **`converge:negotiator`** — Phase 1 NEGOTIATE. Turns investigation evidence
-  into decision-level minutes: options, a recommendation, and the one decision
-  the intent steward must make. Returns needs; never re-routes; read-only.
-- **`converge:proposal-drafter`** — authors a proposal beside a locked contract
-  and stops. Never edits the locked file, never self-ratifies.
-- **Skills** (contributed by the `converge-manager` mode — present only while
-  that mode is active; load on demand for a *procedural* "how do I…" ask):
-  - `seam-test` — is this a seam? does it warrant a contract?
-  - `proposing-a-change` — how to author a proposal beside a locked contract
-  - `freeze-bar` — the four-condition DRAFT → locked checklist
-  - `ledger-disposition` — the ledger disposition vocabulary + row schema
-  - `lane-brief` — honesty gate, file-ownership split, real lanes (never in-session sub-agents), evidence the evaluator can see
-- **`hooks-candidate-guard`** — the ratchet's teeth. A `tool:pre` hook, on by
-  default, that structurally denies a direct write/edit/patch (or a bash
-  write-laundering attempt) targeting a locked contract file or `VISION.md`.
-  Changes land only via a ratified proposal beside it. See
-  `modules/hooks-candidate-guard/README.md` for the full contract, the
-  config surface, and documented non-coverage.
-- **Recipe** — one, `@converge:recipes/seed-reconcile.yaml`: SEED + standing
-  RECONCILE. Derives/refreshes the ledger from a target repo's contracts,
-  detects bidirectional drift, files GAP/VIOLATION tracker items. Spec of
-  record: `docs/design/mechanism-spec.md` §4.2. Its steps use only the lean
-  base's helpers (`anchors:explorer` for read-only intake) and Converge's own
-  `reconciler` for every write.
+## Compatibility entry points provided by `behaviors/converge.yaml`
 
-## The authoritative spec
+- **`converge:protocol-authority`** — methodology and contract review grounded in
+  `microsoft/amplifier-converge` (`guides/reviewer-guide.md` and `docs/writing-guide.md`).
+- **`converge:negotiator`** — frames options, trade-offs, recommendations, and owner
+  decisions under Shared Direction and Ownership & Collaboration.
+- **`converge:proposal-drafter`** — drafts reviewable vision or contract changes
+  following `docs/writing-guide.md` and the target repository's conventions.
+- **`converge:reconciler`** — verifies repository reality against agreed promises
+  under Verification & Delivery.
+- **`converge-manager` mode & methodology skills** — opt-in manager mode contributing
+  `converge-methodology`, `seam-test`, `proposing-a-change`, and `lane-brief`.
+- **`hooks-candidate-guard`** — legacy compatibility hook; activates only on files
+  explicitly carrying `(FROZEN ...)` or `RATIFIED` markers (`require_frozen_marker: true`).
+- **`recipes/seed-reconcile.yaml`** — legacy compatibility recipe (`schema_version: 2`,
+  declaring its own helper closure) for repositories that still maintain a
+  `ledger/rows.yaml` ratchet.
 
-The ratified protocol is `docs/PROTOCOL.md` (v2). The starter conformance
-ledger format is `docs/LEDGER-FORMAT.md` (a DRAFT convention, not a contract).
-These docs are the source of truth; everything in this bundle quotes or points
-to them rather than restating them.
+## Methodology vs. this repository's own contracts
 
-## Status
-
-**Live**: 4 agents (protocol-authority, reconciler, negotiator,
-proposal-drafter), 5 skills, candidate-guard hook, 1 recipe (seed-reconcile).
-
-See `README.md` for what ships and where everything lives.
-`docs/design/mechanism-spec.md` is a dated design snapshot, read as history.
+- **External Converge methodology** is authoritatively owned by
+  `microsoft/amplifier-converge`. Legacy methodology documents in this repository
+  (`docs/PROTOCOL.md`, `docs/LEDGER-FORMAT.md`) remain only for legacy tooling
+  such as `recipes/seed-reconcile.yaml`.
+- **This repository's own bundle and companion-app contracts** (`docs/VISION.md`,
+  `contracts/*.v1.md`, `PINS.md`, `ledger/rows.yaml`, and `conformance/`) remain
+  in force for this repository under its frozen-contract rules and conformance
+  kits rather than being retired unilaterally.

@@ -1,87 +1,44 @@
 <!--
-  VISION.md.template — the shape a vision follows.
-  Copy to docs/VISION.md, replace every <placeholder>, delete this comment.
-  Two screens when finished. Written as though the end state is already true:
-  present tense throughout, no roadmap, no dates in the body, no status words.
-  If a sentence needs "will" or "eventually", it belongs in a contract or in a
-  work item, not here.
+  VISION.md.template — workspace vision template preserving the documents.v1
+  anatomy checked by this repository's conformance kit, aligned with
+  microsoft/amplifier-converge (https://github.com/microsoft/amplifier-converge).
+  Copy to docs/VISION.md (or your repository's chosen path), replace every
+  <placeholder>, and delete this comment.
+
+  Aim for a narrative vision (at most two screens) written in present tense as
+  though the intended outcome is already true. Keep status, roadmaps, test
+  results, and replaceable implementation locators out of the vision (apply the
+  substitution test and 4-way sort in
+  https://github.com/microsoft/amplifier-converge/blob/main/docs/writing-guide.md).
 -->
 
 # <Project> — Vision (DRAFT)
 
-*Written for amplified information workers. Terms of art are defined where they
-first appear; the specific promises live in `contracts/`.*
+<Two to four paragraphs describing the intended outcome, who benefits, and what
+improves when this project works well. Write plainly in present tense for both
+people and agents. Keep implementation locators, roadmaps, and status updates
+out of the vision.>
 
----
+## What we build on
 
-## What <project> is
-
-<Three to six paragraphs describing the project as it is when it is right.
-Present tense. Say what a person experiences, not what a system does. Define
-each term of art the first time it appears, in the sentence that uses it.
-
-Name the roles if the project has them — who decides, who runs the work, who
-does the bounded pieces — and say plainly what each one is for.
-
-End with the through-line: the one text that both people and machines obey, and
-why that mattering is the point.>
-
----
+- **What we take as fundamental:** <Constraints or realities that shape the work.>
+- **What we choose:** <Deliberate bets, tradeoffs, and where human judgment focuses.>
+- **What we assume — and need to check:** <Uncertainties to test with real evidence.>
 
 ## Principles
 
-<Numbered subsections. Each principle has a bold sentence that could be quoted
-alone and still mean something, followed by a short focused explanation. A
-principle is something you could violate; if you cannot imagine violating it,
-it is a description, not a principle. Five to ten is the useful range.>
+1. **<Principle stated plainly.>** <What it guides in practice and what it rules out.>
+2. **<Next principle.>** <Short, concrete explanation.>
+3. **<Next principle.>** <Short, concrete explanation.>
 
-### 1. **<The principle, stated as a fact.>**
+## Deliberately out of scope
 
-<A short focused explanation of what it means in practice and what it rules
-out.>
-
-### 2. **<The next principle.>**
-
-<A short focused explanation of what it means in practice and what it rules
-out.>
-
-### 3. **<The next principle.>**
-
-<A short focused explanation of what it means in practice and what it rules
-out.>
-
----
-
-## What this deliberately resists
-
-<The boundary. Three to six bullets naming things a reader might reasonably
-assume are in scope and that are not. This section prevents more work than any
-other part of the document.>
-
-- <Not this> — <why not, in one line>.
-- <Not this> — <why not, in one line>.
-
----
-
-## How you can tell it is working
-
-<Observable signs, each naming the person or role who notices and what they
-observe. Use a number only when it makes the outcome more meaningful, not
-because every sign needs a metric. If a sign cannot be observed by someone using
-the project, cut it.>
-
-- <Person or role> notices <the observable outcome>.
-- <Person or role> notices <the observable outcome>; <a meaningful number, if
-  one helps>.
-
----
+- <Something a reader might assume is included> — <why it stays out of scope>.
 
 ## Changelog
 
-<Newest first. Every entry carries evidence — a cost actually paid or a failure
-actually caught. Preference is not evidence. A vision is grown, not declared,
-and this section is the record of that growth.>
+<Newest first. Every entry records what changed and the observed evidence behind
+it (a cost paid or a failure caught).>
 
-- **<date>** — <what changed, in one sentence>. Evidence: <the cost paid or the
-  failure caught>. Ratified by <the intent steward>.
-- **<date>** — First draft.
+- **<YYYY-MM-DD>** — <What changed, in one sentence>. Evidence: <observed reason>.
+- **<YYYY-MM-DD>** — First draft.
