@@ -1,121 +1,46 @@
 <!--
-  CONTRACT.md.template — the shape every contract follows.
-  Copy to contracts/<name>.v1.md, replace every <placeholder>, delete this
-  comment. Fifty to a hundred lines when finished; if it runs longer, it is
-  two contracts. Written so a colleague who has never opened a code editor
-  can read it and know what it means.
+  CONTRACT.md.template — an optional starting shape aligned with
+  microsoft/amplifier-converge (https://github.com/microsoft/amplifier-converge).
+  Copy to contracts/<name>.md (or your repository's chosen path), replace
+  every <placeholder>, and delete this comment.
+
+  File names, headings, and review tools are left open by the methodology —
+  see https://github.com/microsoft/amplifier-converge/blob/main/docs/writing-guide.md.
+  Judge by meaning, checkability, and right altitude:
+    - On replaceable boundaries, apply the substitution test: could another
+      conforming implementation satisfy every promised outcome without editing
+      this contract?
+    - Sort named details four ways: keep commitments (with scope and reason)
+      and explicitly labeled examples here; put locators (which repo/tool
+      fills the role today) in an inventory or map; keep evidence (commit SHAs,
+      file:line citations, measurements) in PRs or linked evidence records.
+    - Single-product, compatibility, or platform-specific agreements need not
+      invent artificial abstractions when specificity is deliberate.
 -->
 
-# <Name> Contract — v1 (DRAFT)
+# <Boundary or capability name>
 
-**Who builds against this:** <two to six lines naming the people and the systems
-that would be surprised by a silent change to this text. Name roles, not job
-titles. Name the reference implementation if there is one, and say what serves
-as its check.>
+For <the people, teams, clients, or components that rely on this boundary>.
+The promise: <one or two plain sentences stating what others can rely on>.
 
-## What it looks like
+**Example:** <A concrete example illustrating the promised behavior and an
+important boundary or failure case — explicitly labeled as an example.>
 
-<A brief plain-language introduction to the ordinary case and why it matters to
-the affected person.>
+## Commitments
 
-```
-<a small, representative artifact>
-```
+1. **<Observable promise.>** <What must be true, including relevant failure
+   behavior and who it protects. State scope and reason for any deliberate
+   technology, protocol, or experience commitment.>
+2. **<Next observable promise.>** <Keep promises few, clear, and checkable.>
 
-## Purpose
+## Check
 
-<A short paragraph. What goes wrong without this contract, and what is true
-because of it. No history, no status, no plan — just the reason this promise
-exists. Three or four sentences.>
+<What a human or automated check exercises to tell whether these promises are
+kept or broken, including meaningful failure cases. Name anything that requires
+human judgment or cannot yet be checked.>
 
-## Core (the teeth)
+## Left open
 
-<Numbered clauses, each one a short declarative promise someone could break.
-Lead with the observable rule as a fact, in bold. Say what broken looks like and
-who it affects, then give a short focused explanation of why or what it means
-for the reader. Keep the numbering stable: the conformance kit's rule table
-matches these numbers, so renumbering breaks the check. Never put a fenced
-artifact in Purpose or Core.>
-
-1. **<The observable rule, stated as a fact.>** <What broken looks like, who it
-   affects, and why this is the rule.>
-2. **<The next observable rule.>** <What broken looks like, who it affects, and
-   why.>
-3. **<The next observable rule.>** <What broken looks like, who it affects, and
-   why.>
-
-## What v1 deliberately does NOT freeze
-
-<Things you considered and chose to leave open. Each one names the trigger that
-would promote it into the teeth — an event, not a date. This section is how a
-reader knows the silence is deliberate.>
-
-- <The open thing> — promoted when <the observable trigger>.
-- <The open thing> — promoted when <the observable trigger>.
-
-## Conformance kit asserts
-
-<What a machine checks, or — where a machine cannot — what a named person
-checks, recorded by name and date. One line per assertion, phrased as the
-observation, not the tooling. If an assertion cannot be checked yet, say so
-here; it reports "Can't check", never a pass.>
-
-- <Observable assertion.>
-- <Observable assertion.>
-
-## Reserved / open questions (NOT frozen)
-
-<Questions genuinely still open. Nothing here is law, and no one may build
-against it. Delete the section if there are none.>
-
-- <The open question.>
-
-<!--
-  CHANGELOG — add this section only once the contract has been amended.
-  Until then it does not exist. One entry per ratification, newest first.
-
-  ## Changelog
-
-  - **v1.1 — <date>** — <what changed, in one sentence>. Evidence:
-    <the cost paid or the failure caught>. Ratified by <the intent steward>.
--->
-
-<!--
-  BEFORE YOU ASK FOR A LOCK, all four must be true:
-    1. It says what it means.
-    2. It carries a real example of right and wrong.
-    3. It can be checked against reality.
-    4. The intent steward has read it and agreed.
-  Only the steward locks it, and locking is the only thing that replaces
-  "(DRAFT)" with the locked stamp and its date. After that the text changes
-  only through a <contract>.vN-candidate.md proposal — the pre-push scan
-  refuses anything else.
--->
-
-<!--
-  HOW A PROPOSAL SHOWS ITS CHANGES — the fenced before/after pair.
-
-  Part 1 of a proposal is "the exact change, sentence by sentence". Show each
-  change as two fenced blocks: the current text, then the replacement. One
-  numbered pair per change, labelled with the clause it touches. Not a
-  two-column table — the steward answers on a phone, where a table shreds the
-  sentences it is meant to compare.
-
-      ### Change 1 — clause 2, the length rule
-
-      Current text:
-
-      ```
-      2. **<The rule, stated as a fact.>** <One to three plain lines.>
-      ```
-
-      Replacement:
-
-      ```
-      2. **<The rule, stated as a fact.>** <One to three plain lines, and the
-         trigger that would promote it.>
-      ```
-
-  Then the evidence — a cost actually paid or a failure actually caught — then
-  what does NOT change, then the place for the steward's word.
--->
+<Important choices intentionally left with owners or implementers — e.g.
+internal implementation details, storage, or UI layout — so readers know what
+remains flexible.>

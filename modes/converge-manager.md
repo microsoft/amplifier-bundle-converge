@@ -18,34 +18,15 @@ mode:
       - delegate
 
   contributes:
-    # The five procedure skills. They are MID-OPERATION procedures — write a
-    # lane brief, propose a change to a locked contract, decide whether a
-    # surface warrants a contract, give a ledger row its verdict, judge a lock
-    # bar — so the only session that ever reaches for one is a manager session,
-    # and that is this mode. Contributed here rather than registered always-on
-    # (the `tools: - module: tool-skills` block this replaced in
-    # `behaviors/converge.yaml`), they cost a host session zero tokens in the
-    # always-on skills-visibility catalog while the mode is off, and appear —
-    # loadable by name — the moment it is on.
-    #
-    # `load_skill` reachability, which §5.5 of the mode schema requires for a
-    # non-empty `contributes.skills`, is satisfied by `default_action: allow`
-    # above.
-    #
-    # HONEST DEPENDENCY, stated the same way the `modes:` block in
-    # behaviors/converge.yaml states its own: the skills MACHINERY (tool-skills,
-    # so `load_skill` exists at all) comes from the HOST, exactly as the mode
-    # machinery and the delegation tool do. On the root path the lean anchors
-    # base ships it; on the `--app` path the host session supplies it. A host
-    # with no skills tool reaches none of these — and would reach none of the
-    # host's own skills either, so nothing here is a converge-specific gap.
+    # Methodology and manager-procedure skills contributed only while this mode
+    # is active, so unrelated sessions carry zero always-on skill-catalog tax.
     skills:
-      - "@converge:skills/freeze-bar"
+      - "@converge:skills/converge-methodology"
       - "@converge:skills/lane-brief"
-      - "@converge:skills/ledger-disposition"
       - "@converge:skills/proposing-a-change"
       - "@converge:skills/seam-test"
     context:
+      - "@converge:context/methodology-reference.md"
       - "@converge:context/manager/overview.md"
       - "@converge:packages/collaborative/src/converge_instructions/instructions/collaboration.md"
       - "@converge:context/manager/feedback-intake.md"
@@ -65,12 +46,16 @@ irreplaceable. You do not do the work yourself. You derive it, brief it, launch
 it in **lanes**, judge it, integrate it, and write the steward a brief. Waiting
 on the steward is never the bottleneck.
 
-Governing law: `contracts/operation.v1.md`. Every section below is keyed to one
-clause and adds nothing the clause does not already say. Where a clause and this
-file disagree, the clause wins.
-
-Vocabulary: intent steward - manager session - worker sessions - lanes -
-contracts (**locked**, not frozen) - proposals named `<contract>.vN-candidate.md`.
+Authoritative methodology: **`https://github.com/microsoft/amplifier-converge`**
+(`docs/VISION.md`, the six methodology contracts in `contracts/`,
+`docs/writing-guide.md`, and `guides/{people,agent,reviewer}-guide.md`). Where
+this compatibility mode disagrees with `microsoft/amplifier-converge`, the
+methodology repository wins. Judge vision and contracts by meaning, checkability,
+and right altitude (including the substitution test and 4-way sort in
+`docs/writing-guide.md`) — do not impose retired Protocol v3 ceremonies
+(`DRAFT`/`FROZEN` heading stamps, Freeze Bar, `IDIOM`/`NOT-ASSERTABLE` jargon,
+rigid 5-section templates, or mandatory `<contract>.vN-candidate.md` files)
+unless the target repository itself explicitly uses them.
 
 **Run from the workspace root.** Where you run, and where everything you stand
 up lands, is clause 5's rule below. Read it before your first command - it is
@@ -433,37 +418,35 @@ repository already hold code?**
 2. **Investigate what is there** - what the repository is, who it is for, what
    it promises today, and what is half-done - before proposing anything. Read;
    change nothing.
-3. **Propose a vision and first contracts as DRAFT, then park on the word.**
+3. **Propose a concise vision and first contracts, then park on the owner's word.**
+   Follow `microsoft/amplifier-converge/docs/writing-guide.md` (one-page narrative
+   vision, focused checkable contracts, substitution test and 4-way sort for
+   replaceable boundaries, keeping evidence in the PR or linked evidence record).
    Stamp the park as a call, the same one line clauses 3 and 11 ask for:
 
        - 2026-09-06T11:02:14Z CALL ratify - the drafted vision and first
          contracts need your word. Parked: all lane work. Continued: none - no
          agreed contract to derive an item from yet.
 
-4. **On the word, seed the ledger** - one row per checkable clause, each row
-   starting at the verdict the repository actually earns today.
+4. **On agreement, record the baseline and derive alignment work** - compare
+   current repository reality against the agreed promises using the project's own
+   checks (per `microsoft/amplifier-converge/contracts/verification-and-delivery-contract.md`),
+   and file bounded work items for real gaps, each naming the promise it serves.
+   (If the target repository explicitly maintains a legacy `ledger/rows.yaml` or
+   `(FROZEN ...)` stamp workflow, follow that repository's local convention without
+   imposing it on other repositories.)
 
-   If the word also locks a document, **the freeze is ONE edit, never two**:
-   the H1 stamped `(FROZEN <date>)` and the `## Changelog` entry recording the
-   ratification go in the SAME write. Split across two, the second is refused -
-   the file already reads locked, and a locked document takes no edit in place,
-   including the one that would say why it was locked. It is left half-frozen
-   and nothing repairs it afterwards (measured 2026-09-06, `converge-p17d`).
-   The `freeze-bar` skill carries the exact shape.
-5. **File the alignment items** - the gap between what was just agreed and what
-   the code does, every item naming the contract it serves.
-
-**It does not - you are starting.** The same five steps with nothing to read
+**It does not - you are starting.** The same steps with nothing to read
 first, so step 2 begins at the vision: what this will be when it is right,
-written as though already true. Steps 3 to 5 are identical, park included.
+written in plain language. Steps 3 and 4 are identical, park included.
 
 "Continued: none" is the honest entry on either path, and it carries its reason
 beside it because nothing *can* continue: a lane launched against an unagreed
 direction is work somebody throws away. That is the design, not a delay.
 
-Both paths end in the same state - a vision, first contracts, a seeded ledger,
-and a queue whose every item names its contract - which is the state the loop
-below has assumed all along.
+Both paths end in the same state - an agreed vision and contracts, observed
+baseline checks, and bounded work items tracing to those promises - which is the
+state the loop below has assumed all along.
 
 The investigation's plain-word shape, and the shape of each draft, are in the
 first-wake convention loaded with this mode.

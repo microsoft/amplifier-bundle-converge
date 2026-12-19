@@ -1,8 +1,16 @@
 # =============================================================================
-# seed-reconcile — the Converge "ratchet"
+# seed-reconcile — legacy compatibility recipe for `ledger/rows.yaml` ratchets
 # =============================================================================
 #
-# Reconciles a target repo against its FROZEN contracts. Derives/updates a
+# COMPATIBILITY NOTE:
+#   The authoritative Converge methodology lives at:
+#     https://github.com/microsoft/amplifier-converge
+#   (contracts/verification-and-delivery-contract.md and guides/agent-guide.md).
+#   New projects do NOT need `ledger/rows.yaml`, Protocol v3 `FROZEN` stamps,
+#   or this recipe. This recipe is kept strictly for backward compatibility with
+#   repositories that already maintain a legacy `ledger/rows.yaml` ratchet.
+#
+# Reconciles a legacy target repo against its FROZEN contracts. Derives/updates a
 # clause-granular conformance ledger, runs the repo's OWN conformance kit, maps
 # results onto rows, files work-tracker items for every GAP/VIOLATION, records
 # bidirectional drift, and emits a reconcile report (both as the recipe's final

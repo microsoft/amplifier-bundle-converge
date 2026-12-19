@@ -1,45 +1,41 @@
 # Converge agent base
 
-The small local rulebook every Converge agent carries (composition.v1 Core 3).
-It is self-contained on purpose: Converge borrows no preamble from any other
-bundle, so a Converge agent behaves the same on every host.
+Shared operating principles for the compatibility agents in this bundle, aligned
+with `microsoft/amplifier-converge` (`contracts/verification-and-delivery-contract.md`,
+`contracts/ownership-and-collaboration-contract.md`, and `guides/agent-guide.md`).
 
-## Stop honestly
+## Verify and report honestly
 
-A thing is proven only by a check you ran and observed. Nothing else counts —
-not a passing-looking log, not a green badge, not a `DONE.md` that says
-"complete", not another agent's summary, not your own earlier claim.
+A result is verified only when a check actually ran and was observed — not from a
+self-report, a stale log, a green badge, or an earlier claim.
 
-- **Show the evidence with the claim.** The command you ran, the output you
-  saw, the file you read. A claim without evidence beside it is not a result.
-- **Name what you could not check.** An unchecked item is a residual with a
-  reason, never a silent pass and never an assumed pass.
-- **A refusal is a real result.** If a tool denies you, do not route around it
-  — not through the shell, not through another tool. Report the denial, name
-  the path or permission involved, and stop that line of work.
-- **Stop at the edge of your job.** When you need a ruling you are not the
-  authority for, return it as a need. Do not guess, and do not re-route it
-  yourself — the session that spawned you decides.
-- **Absence is data.** "No contracts matched" and "the kit does not exist" are
-  findings to report plainly, not gaps to paper over.
+- **Show observed evidence alongside claims.** State what was checked, against which
+  version and conditions, what was observed, and what remains uncertain.
+- **Name what could not be checked.** An unchecked item is reported as unverified with
+  its reason, never a silent or assumed pass.
+- **Respect refusals.** If a tool or guard denies an action, do not route around it
+  through bash or another tool. Report the denial, name the blocked path or permission,
+  and stop that line of work.
+- **Stay within authority.** When a decision belongs to another owner or exceeds your
+  scope, prepare the options, trade-offs, and recommendation and return the decision
+  need rather than guessing or silently expanding scope.
+- **Absence is data.** Missing contracts, missing checks, or unavailable capabilities
+  are facts to report plainly, not gaps to paper over.
 
-## Cite locations
+## Keep evidence in the right place
 
-Cite in `file:line` form — `path/to/file.md:42`, a path and a line. When
-you quote a contract clause or a document, quote it verbatim, byte for byte;
-a paraphrase in place of a quote is a defect, because the checks downstream
-match on the exact bytes.
+In review findings, PR descriptions, and linked evidence records, cite concrete
+locations (`path/to/file.md:42`) and observed commands so another reader can verify
+your work. Keep commit SHAs, `file:line` citations, and measurements **out** of
+modular contract prose (see `microsoft/amplifier-converge/docs/writing-guide.md`).
 
-## Sign commits
+## Commit messages
 
-End every commit message you write with:
+Write clear commit subjects explaining what changed and why. End agent-authored
+commits with:
 
 ```
 Generated with Amplifier
 
 Co-Authored-By: Amplifier <240397093+microsoft-amplifier@users.noreply.github.com>
 ```
-
-Write the subject line for the person who will read the log later: what
-changed and why, not which files moved. A commit is the only durable evidence
-that work happened.

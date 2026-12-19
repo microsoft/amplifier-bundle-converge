@@ -1,53 +1,59 @@
 ---
 name: seam-test
 description: >
-  Decide whether a surface is a seam — something outside this project depends on
-  it, so it warrants a contract — or an internal mechanism, which gets tests and
-  no contract. Use when scoping contracts, when someone proposes writing one,
-  when deciding whether a project needs one at all, or when a capability exists
-  on one surface and nowhere else. Applies PROTOCOL.md §3.2's seam test and the
-  "no third option" rule.
-version: 0.2.0
+  Use when deciding whether a boundary warrants a shared contract, how to decompose
+  parts cleanly, and what level of detail belongs in a contract vs an inventory or
+  evidence record. Applies microsoft/amplifier-converge's System Design and
+  Decomposition contract, Shared Direction contract, and docs/writing-guide.md
+  (including the substitution test and 4-way sort).
+version: 1.0.0
 ---
 
-# The seam test
+# Choosing boundaries and the right altitude
 
-Semantics live in `docs/PROTOCOL.md` §3.2. This skill is the procedure — quote
-the spec, don't paraphrase it into drift.
+Authoritative sources in `microsoft/amplifier-converge`:
+- [`contracts/system-design-and-decomposition-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/system-design-and-decomposition-contract.md)
+- [`contracts/shared-direction-contract.md`](https://github.com/microsoft/amplifier-converge/blob/main/contracts/shared-direction-contract.md)
+- [`docs/writing-guide.md`](https://github.com/microsoft/amplifier-converge/blob/main/docs/writing-guide.md)
+- [`guides/reviewer-guide.md`](https://github.com/microsoft/amplifier-converge/blob/main/guides/reviewer-guide.md)
 
-## The definition and the test
+## 1. Does this boundary warrant a contract?
 
-> A seam is a surface someone outside this project's own commits depends on.
+Ask who relies on it: if a silent change here would break another owner's component,
+client, workflow, or shared expectation, specify the connection in a contract (what
+each part provides, requires, and guarantees, including relevant failure behavior and
+compatibility checks). Internal choices that affect only one owner stay local with
+tests rather than becoming contracts.
 
-The test is one question: **if this changed silently, who breaks?** If the answer
-names anyone beyond this project — another team's client, a colleague's tool, an
-automation reading a file format, a machine that will run this later — it is a
-seam, and it gets a contract.
+Keep shared commitments in one authoritative home and link to them rather than
+copying guidance across repositories.
 
-- An **experience someone builds against** is a seam.
-- A **file format someone else reads** is a seam.
-- An **internal mechanism** is not a seam. It gets tests, not a contract.
+## 2. Apply the substitution test (`docs/writing-guide.md`)
 
-## Where a contract exists, the vision points at it
+When an agreement defines a replaceable boundary, ask:
 
-The vision is a *thin pointer* to the governing contract, not a restatement of
-it. And **a project with no seam does not manufacture a contract.** Inventing
-contracts where nothing outside depends on anything is one of the things this
-method deliberately refuses to do.
+> Could another conforming implementation satisfy every promised outcome without
+> editing the vision or contract — and without inheriting the first implementation's
+> internal shape or evidence log?
 
-## The "no third option" rule
+If yes, specify the **role, public interaction, observable guarantees, and failure
+behavior** rather than naming a particular tool, runtime, or repository.
 
-When a capability exists on one surface and nowhere else, it is one of exactly
-two things — there is no third:
+## 3. Sort named details four ways (`docs/writing-guide.md`)
 
-1. **Behavior that belongs in the contract**, in which case promote it, or
-2. **Debt.**
+1. **Commitments** — standards, security boundaries, compatibility targets, or
+   deliberate product/architecture bets: **keep**, with explicit scope, reason,
+   and reconsideration trigger where uncertain.
+2. **Examples** — **keep** only when explicitly labeled as examples.
+3. **Locators** — which repository, tool, or package fills a replaceable role today:
+   **move to an inventory or map** (e.g., `family.toml`, `components/README.md`).
+4. **Evidence** — commit SHAs, `file:line` citations, benchmark measurements, PR
+   receipts: **keep in PR descriptions, proposals, or linked non-normative evidence
+   records**, never inline inside contract prose.
 
-Where one contract governs several implementations, each capability is marked
-required, idiomatic to one surface, or forbidden — see `docs/PROTOCOL.md` §3.2.
+## 4. Protect intentional specificity
 
-## When to escalate
-
-For anything past "seam or not" — what a contract must contain, when a new
-version is warranted, what triggers promotion — ask
-`converge:protocol-authority`.
+A single-product, compatibility, or platform-specific agreement does **not** need
+artificial abstractions when specificity is genuinely what people need to agree on.
+Check both directions (`guides/reviewer-guide.md`, *Replacing or adding an
+implementation*).
