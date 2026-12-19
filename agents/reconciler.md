@@ -59,9 +59,20 @@ run the project's own checks, and report honest, inspectable evidence grounded i
 
 ## Legacy ledger compatibility
 
-If invoked by a repository that still maintains a legacy `ledger/rows.yaml` ratchet
-(for example via `@converge:recipes/seed-reconcile.yaml`), preserve that repository's
-existing row IDs, top-level list structure, and single-project tracker refs. Do not
-impose that legacy ledger format on repositories that do not use it.
+If invoked on a repository that maintains a legacy `ledger/rows.yaml` ratchet
+(for example via `recipes/seed-reconcile.yaml`), read `docs/LEDGER-FORMAT.md`
+on demand before writing rows and preserve full compatibility with that schema:
+
+- Use the ledger's fixed verdict vocabulary (`CONFORMS`, `GAP`, `VIOLATION`,
+  `OPEN-PINNED`, `NOT-ASSERTABLE`, `EXCLUDED`, and `DIVERGED` only for an
+  externally owned contract), reported to people in the five plain words
+  (**Kept · Not yet · Broken · Pinned open · Can't check**).
+- Preserve existing row IDs, top-level YAML list structure, exact-byte quote
+  verification, bidirectional drift detection, hash-pinning re-review (never a
+  silent hash bump), coverage tripwires, and single-project work-tracker refs
+  (every `GAP`/`VIOLATION` backed by an open item in the explicitly named
+  project).
+- Do not impose `ledger/rows.yaml` or that legacy format on repositories that
+  do not already use it.
 
 @converge:context/shared/agent-base.md

@@ -1,19 +1,23 @@
 <!--
-  VISION.md.template — an optional starting shape aligned with
+  VISION.md.template — workspace vision template preserving the documents.v1
+  anatomy checked by this repository's conformance kit, aligned with
   microsoft/amplifier-converge (https://github.com/microsoft/amplifier-converge).
   Copy to docs/VISION.md (or your repository's chosen path), replace every
   <placeholder>, and delete this comment.
 
-  Aim for a narrative, roughly one-page vision describing the intended outcome
-  and experience. Keep status, roadmaps, and test results separate from the
-  vision (see https://github.com/microsoft/amplifier-converge/blob/main/docs/writing-guide.md).
+  Aim for a narrative vision (at most two screens) written in present tense as
+  though the intended outcome is already true. Keep status, roadmaps, test
+  results, and replaceable implementation locators out of the vision (apply the
+  substitution test and 4-way sort in
+  https://github.com/microsoft/amplifier-converge/blob/main/docs/writing-guide.md).
 -->
 
-# <Project> — Vision
+# <Project> — Vision (DRAFT)
 
 <Two to four paragraphs describing the intended outcome, who benefits, and what
-improves when this project works well. Write plainly for both people and agents.
-Keep implementation locators and status updates out of the vision.>
+improves when this project works well. Write plainly in present tense for both
+people and agents. Keep implementation locators, roadmaps, and status updates
+out of the vision.>
 
 ## What we build on
 
@@ -30,3 +34,11 @@ Keep implementation locators and status updates out of the vision.>
 ## Deliberately out of scope
 
 - <Something a reader might assume is included> — <why it stays out of scope>.
+
+## Changelog
+
+<Newest first. Every entry records what changed and the observed evidence behind
+it (a cost paid or a failure caught).>
+
+- **<YYYY-MM-DD>** — <What changed, in one sentence>. Evidence: <observed reason>.
+- **<YYYY-MM-DD>** — First draft.

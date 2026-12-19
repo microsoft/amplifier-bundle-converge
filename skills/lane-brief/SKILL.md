@@ -32,8 +32,11 @@ and assignment while keeping every commitment below.
 - **Checkable acceptance and falsifiers:** concrete commands, user journeys, or
   artifacts that verify the promised outcome — and what would disprove the claim
   (a check that can pass while the promise is broken is insufficient).
-- **Honest stop conditions:** what counts as blocked or unverified (for example,
-  missing platform access or a tool/guard refusal) so the worker stops and reports
+- **Honesty gate (name what "not proven" looks like before work starts):**
+  write the exact sentence the worker must be able to report when verification
+  is incomplete or blocked (for example, *"no macOS host here, so verification
+  is unit-level only, and the resolution must say so"* or a tool/guard refusal),
+  and name where that sentence will be visible so the worker stops and reports
   plainly rather than fabricating a pass.
 
 ## 2. Parallel work and isolation

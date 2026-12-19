@@ -1,12 +1,16 @@
 <!--
-  CONTRACT.md.template — an optional starting shape aligned with
-  microsoft/amplifier-converge (https://github.com/microsoft/amplifier-converge).
-  Copy to contracts/<name>.md (or your repository's chosen path), replace
-  every <placeholder>, and delete this comment.
+  CONTRACT.md.template — workspace contract template preserving the documents.v1
+  anatomy checked by this repository's conformance kit, with modularity guidance
+  from microsoft/amplifier-converge (https://github.com/microsoft/amplifier-converge).
+  Copy to contracts/<name>.v1.md (or your repository's chosen path), replace
+  every <placeholder>, and delete this comment. Fifty to a hundred lines when
+  finished; written so a colleague who has never opened a code editor can read
+  it and know what it means.
 
-  File names, headings, and review tools are left open by the methodology —
-  see https://github.com/microsoft/amplifier-converge/blob/main/docs/writing-guide.md.
-  Judge by meaning, checkability, and right altitude:
+  Writing & modularity guidance (microsoft/amplifier-converge/docs/writing-guide.md):
+    - File names, headings, and review tools are left open by microsoft/amplifier-converge
+      for new projects; this template keeps the documents.v1 section order for
+      workspaces using this bundle's document conformance kit.
     - On replaceable boundaries, apply the substitution test: could another
       conforming implementation satisfy every promised outcome without editing
       this contract?
@@ -18,29 +22,62 @@
       invent artificial abstractions when specificity is deliberate.
 -->
 
-# <Boundary or capability name>
+# <Name> Contract — v1 (DRAFT)
 
-For <the people, teams, clients, or components that rely on this boundary>.
-The promise: <one or two plain sentences stating what others can rely on>.
+**Who builds against this:** <Two to six lines naming the people, roles, and
+systems that rely on this boundary and would be surprised by a silent change.
+Name roles rather than job titles, and keep replaceable implementation locators
+in an inventory or map.>
 
-**Example:** <A concrete example illustrating the promised behavior and an
-important boundary or failure case — explicitly labeled as an example.>
+## What it looks like
 
-## Commitments
+<A brief plain-language introduction to the ordinary case and why it matters to
+the affected person — explicitly labeled as an example.>
 
-1. **<Observable promise.>** <What must be true, including relevant failure
-   behavior and who it protects. State scope and reason for any deliberate
-   technology, protocol, or experience commitment.>
-2. **<Next observable promise.>** <Keep promises few, clear, and checkable.>
+```
+<a small, representative example>
+```
 
-## Check
+## Purpose
+
+<A short paragraph. What goes wrong without this contract, and what is true
+because of it. No history, no status, no plan — just the reason this promise
+exists. Three or four sentences.>
+
+## Core (the teeth)
+
+<Numbered clauses, each one a short declarative promise someone could break.
+Lead with the observable rule as a fact, in bold. Say what broken looks like and
+who it affects, then give a short focused explanation of why. Keep numbering
+stable and never put a fenced artifact in Purpose or Core.>
+
+1. **<The observable rule, stated as a fact.>** <What broken looks like, who it
+   affects, and why this is the rule.>
+2. **<The next observable rule.>** <What broken looks like, who it affects, and
+   why.>
+3. **<The next observable rule.>** <What broken looks like, who it affects, and
+   why.>
+
+## What v1 deliberately does NOT freeze
+
+<Important choices intentionally left open with owners or implementers — each
+naming the observable trigger that would promote it, not a date.>
+
+- <The open choice> — promoted when <the observable trigger>.
+- <The open choice> — promoted when <the observable trigger>.
+
+## Conformance kit asserts
 
 <What a human or automated check exercises to tell whether these promises are
-kept or broken, including meaningful failure cases. Name anything that requires
-human judgment or cannot yet be checked.>
+kept or broken, phrased as observable outcomes rather than internal tooling.
+Name anything that requires human judgment or cannot yet be checked.>
 
-## Left open
+- <Observable assertion.>
+- <Observable assertion.>
 
-<Important choices intentionally left with owners or implementers — e.g.
-internal implementation details, storage, or UI layout — so readers know what
-remains flexible.>
+## Reserved / open questions (NOT frozen)
+
+<Questions genuinely still open. Nothing here is binding yet. Delete the
+section if there are none.>
+
+- <The open question.>

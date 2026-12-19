@@ -15,21 +15,34 @@ Read these rules before editing files in this repository.
   references `microsoft/amplifier-converge` rather than restating or inventing
   competing rules.
 - Do **not** reintroduce retired Protocol v3 ceremony (`DRAFT`/`FROZEN` heading
-  stamps, `Freeze Bar`, `IDIOM`/`NOT-ASSERTABLE` jargon, rigid 5-section contract
-  templates, mandatory `<contract>.vN-candidate.md` files, or inline `file:line`/SHA
-  evidence dumps in contracts) into active bundle files.
+  stamps, `Freeze Bar`, `IDIOM`/`NOT-ASSERTABLE` jargon, mandatory
+  `<contract>.vN-candidate.md` files for general projects, or inline
+  `file:line`/SHA evidence dumps in contracts) into active bundle guidance
+  (`context/`, `agents/`, `skills/`, `modes/converge-manager.md`).
 - Apply the **substitution test** and **4-way sort** from
   `microsoft/amplifier-converge/docs/writing-guide.md` when editing modular
   boundaries.
 
-## 2. Preserve compatibility surfaces and archived fixtures
+## 2. Preserve compatibility surfaces and this repository's own frozen contracts
 
-- **Archived locked files:** `docs/VISION.md`, `docs/PROTOCOL.md`, and the six
-  archived `(FROZEN ...)` files in `contracts/` remain in this repository strictly
-  as historical fixtures for `modules/hooks-candidate-guard/tests/test_guard.py`,
-  `tests/test_whether_a_promise_is_kept.py`, and `.githooks/pre-push`. Leave them
-  untouched unless an explicit change to those legacy fixtures is authorized.
-  If a guard refuses a write, never route around it.
+This repository's own bundle and companion-app direction lives in `docs/VISION.md`
+and `contracts/*.v1.md` (indexed in `docs/CONTRACTS-README.md`, with hard facts in
+`PINS.md`). General methodology users should follow `microsoft/amplifier-converge`,
+while contributors editing **this** repository converge toward this repository's
+vision and contracts under its existing rules:
+
+- **Never edit a locked contract in place.** `docs/VISION.md` and the locked
+  `(FROZEN ...)` files in `contracts/` (`composition.v1.md`,
+  `experience-direction.v1.md`, `experience-operation.v1.md`,
+  `experience-console.v1.md`, `experience-collaboration.v1.md`) remain in force
+  for this repository. Propose changes instead via a sibling
+  `<contract>.vN-candidate.md` file with three parts in order — the exact change,
+  the evidence, and what does not change — and wait for steward ratification.
+  Both `.githooks/pre-push` and `hooks-candidate-guard` enforce this; if a guard
+  refuses a write, never route around it.
+- **Where the ledger lives:** `ledger/rows.yaml` (format in `docs/LEDGER-FORMAT.md`)
+  records this repository's clause-level checks, derived from its contracts rather
+  than hand-edited into agreement with the code.
 - **Pinned collaborative package:** `packages/collaborative/` has SHA-256-locked
   instruction tests in `packages/collaborative/tests/test_resources.py`. Do not
   modify those instruction resources unless performing an explicit versioned
@@ -40,11 +53,15 @@ Read these rules before editing files in this repository.
   `modes/converge-manager.md` (`contributes.skills`), not registered always-on in
   the behavior.
 
-## 3. Verification before committing or opening a PR
+## 3. Verification and conformance before committing or opening a PR
 
-Run the repository checks and report what you actually observed (never claim a
-result you did not observe):
+Run the repository checks and conformance kits and report what you actually
+observed (never claim a result you did not observe):
 
+- Conformance kits:
+  - `python3 conformance/composition/run.py .` (or `uv run conformance/composition/run.py .`)
+  - `python3 conformance/documents/run.py .` (or `uv run conformance/documents/run.py .`)
+  - Pre-push locked-contract scan: `./.githooks/pre-push origin/main`
 - Lint: `uvx ruff@0.16.6 check --isolated --select E4,E7,E9,F .`
 - Root tests: `python -m pytest tests/ -q --tb=short` (includes
   `tests/test_methodology_alignment.py`, `tests/test_manager_guidance.py`,

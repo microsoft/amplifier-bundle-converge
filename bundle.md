@@ -5,10 +5,11 @@ bundle:
   description: >
     Thin compatibility wrapper around the authoritative Converge methodology
     (https://github.com/microsoft/amplifier-converge) and Amplifier's built-in
-    capabilities. Provides backward-compatible agent, mode, skill, and optional
-    legacy guard entry points aligned with microsoft/amplifier-converge (docs/VISION.md,
-    the six methodology contracts, docs/writing-guide.md, and guides/). Assembles on
-    the lean anchors base.
+    capabilities. Provides retained compatibility entry points (the four agents,
+    converge-manager mode, methodology-aligned skills, recipes/seed-reconcile.yaml,
+    and optional legacy guard) aligned with microsoft/amplifier-converge
+    (docs/VISION.md, the six methodology contracts, docs/writing-guide.md, and
+    guides/). Assembles on the lean anchors base.
 
 includes:
   - bundle: git+https://github.com/microsoft/amplifier-foundation@main#subdirectory=bundles/anchors/bundle.md
@@ -31,9 +32,9 @@ includes:
 This bundle remains available as a **thin compatibility wrapper** for existing
 installations and pinned integrations. Divergent Protocol v3 ceremony
 (`DRAFT`/`FROZEN` heading stamps, Freeze Bar, `IDIOM`/`NOT-ASSERTABLE` matrices,
-rigid 5-section contract templates, and inline `file:line`/SHA evidence dumps in
-contracts) has been removed from the active agents, skills, awareness context,
-and mode.
+mandatory `<contract>.vN-candidate.md` files for general projects, and inline
+`file:line`/SHA evidence dumps in contracts) has been removed from the active
+agents, skills, awareness context, and mode.
 
 ## Authoritative references (`microsoft/amplifier-converge`)
 
@@ -65,7 +66,17 @@ and mode.
   `converge-methodology`, `seam-test`, `proposing-a-change`, and `lane-brief`.
 - **`hooks-candidate-guard`** — legacy compatibility hook; activates only on files
   explicitly carrying `(FROZEN ...)` or `RATIFIED` markers (`require_frozen_marker: true`).
+- **`recipes/seed-reconcile.yaml`** — legacy compatibility recipe (`schema_version: 2`,
+  declaring its own helper closure) for repositories that still maintain a
+  `ledger/rows.yaml` ratchet.
 
-Historical Protocol v3 files (`docs/PROTOCOL.md`, `docs/LEDGER-FORMAT.md`,
-`docs/VISION.md`, and `contracts/*.v1.md`) remain in this repository strictly as
-archived history for legacy tooling and tests, not as active methodology.
+## Methodology vs. this repository's own contracts
+
+- **External Converge methodology** is authoritatively owned by
+  `microsoft/amplifier-converge`. Legacy methodology documents in this repository
+  (`docs/PROTOCOL.md`, `docs/LEDGER-FORMAT.md`) remain only for legacy tooling
+  such as `recipes/seed-reconcile.yaml`.
+- **This repository's own bundle and companion-app contracts** (`docs/VISION.md`,
+  `contracts/*.v1.md`, `PINS.md`, `ledger/rows.yaml`, and `conformance/`) remain
+  in force for this repository under its frozen-contract rules and conformance
+  kits rather than being retired unilaterally.
